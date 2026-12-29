@@ -23,7 +23,7 @@ code, pre { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace }
 .copy { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer }
 .copy:hover { background: var(--soft); color: inherit } .copy.done { color: light-dark(#137333, #81c995) } .code .copy { position: absolute; top: 6px; right: 6px }
 .phases ul { list-style: none; margin: 4px 0; padding: 0; max-width: 80ch } .phases li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center; margin: 4px 0 }
-dl { display: grid; grid-template-columns: 120px minmax(0, 80ch); gap: 2px 12px; margin: 8px 0; font-size: 13px } dt { color: var(--dim) } dd { margin: 0; overflow-wrap: anywhere }
+dl { display: grid; grid-template-columns: 120px minmax(0, 80ch); gap: 2px 12px; margin: 8px 0; font-size: 13px } dt { color: var(--dim) } .lab dl { grid-template-columns: 150px minmax(0, 72ch) } dd { margin: 0; overflow-wrap: anywhere }
 .badge { display: inline-block; font-size: 12px; line-height: 1.6; padding: 0 9px; border-radius: 99px; white-space: nowrap; background: #8883; color: light-dark(#444, #ccc) }
 .badge.dsl, .badge.ok { background: light-dark(#d7f0dd, #173d24); color: light-dark(#0d5a26, #8fdba6) }
 .badge.partial, .badge.some { background: light-dark(#fdeecb, #42330d); color: light-dark(#6b4a00, #f0cd7a) }
@@ -38,204 +38,1173 @@ footer { color: var(--dim); font-size: 13px; margin-top: 24px }
 <div class="keys" aria-label="Experiments by state"><button type='button' class='key' data-status='dsl' aria-pressed='false'><span class='badge dsl'>Full</span></button><button type='button' class='key' data-status='partial' aria-pressed='false'><span class='badge partial'>Partial</span></button></div>
 <div class="head"><span>Paper</span><span>Expression</span><span>Written</span><span>Simulation</span></div>
 <p id="n" aria-live="polite"></p>
-<main><article data-search='conjunctive schedule, fixed interval, fixed ratio the ratio requirement added to a fixed interval of 15 min 論理積スケジュール、固定時隔、固定比率 15 分の固定時隔に加えた比率の要件 fixed interval fi 15-min 固定時隔のみ ratio 10 conj(fi 15-min, fr 10) 比率 10 ratio 40 conj(fi 15-min, fr 40) 比率 40 ratio 120 conj(fi 15-min, fr 120) 比率 120 ratio 240 conj(fi 15-min, fr 240) 比率 240' data-status='dsl'><div class='ref'><h2>A conjunctive schedule of reinforcement</h2><p>Herrnstein, R. J., &amp; Morse, W. H. (1958). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.1958.1-15</span></p></div><div class='dsl'><code title='Conj(FI 15-min, FR 40)'>Conj(FI 15-min, FR 40)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>Conj(FI 15-min, FR 40)</pre><small>Ratio 40</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge some'>Works in 1 of 5</span></div><details class='more'><summary>5 conditions</summary><section><h3>Fixed interval</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>FI 15-min</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Ratio 10</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 10)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Ratio 40</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 40)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Ratio 120</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 120)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Ratio 240</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 240)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><p>Not in the expression: The 5-min time out after each reinforcer; first training (two sessions with every peck reinforced); the order of the values and returns to the fixed interval; one pigeon did not have the ratio of 10</p><p>Compared with the Method section.</p></details></article><article data-search='delayed reinforcement, unsignaled delay, acquisition, tandem schedule, random interval, fixed time the delay of reinforcement (ft), with the sum of ri and ft kept at 32 s 遅延強化、信号なし遅延、獲得、タンデムスケジュール、ランダム時隔、固定時間 強化の遅延（ft）。ri と ft の合計は 32 秒に保つ ri 32 s, ft 0 s phase acquisition: sessions = 50 ri 32-s ri 31 s, ft 1 s phase acquisition: sessions = 50 tand(ri 31-s, ft 1-s) ri 30 s, ft 2 s phase acquisition: sessions = 50 tand(ri 30-s, ft 2-s) ri 28 s, ft 4 s phase acquisition: sessions = 50 tand(ri 28-s, ft 4-s) ri 24 s, ft 8 s phase acquisition: sessions = 50 tand(ri 24-s, ft 8-s) ri 16 s, ft 16 s phase acquisition: sessions = 50 tand(ri 16-s, ft 16-s) ri 0 s, ft 32 s phase acquisition: sessions = 50 tand(crf, ft 32-s)' data-status='dsl'><div class='ref'><h2>Response induction during the acquisition and maintenance of lever pressing with delayed reinforcement</h2><p>Escobar, R., &amp; Bruner, C. A. (2007). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2007.122-04</span></p></div><div class='dsl'><code title='Tand(RI 28-s, FT 4-s)'>Tand(RI 28-s, FT 4-s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Acquisition:
-  sessions = 50
-  Tand(RI 28-s, FT 4-s)</pre><small>RI 28 s, FT 4 s</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>7 conditions</summary><section><h3>RI 32 s, FT 0 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  RI 32-s</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 31 s, FT 1 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(RI 31-s, FT 1-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 30 s, FT 2 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(RI 30-s, FT 2-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 28 s, FT 4 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(RI 28-s, FT 4-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 24 s, FT 8 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(RI 24-s, FT 8-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 16 s, FT 16 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(RI 16-s, FT 16-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>RI 0 s, FT 32 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
-  sessions = 50
-  Tand(CRF, FT 32-s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><p>Not in the expression: The six inoperative levers whose presses were recorded; magazine training; the session ends (1 hr or 50 reinforcers); the T and p that made each RI</p><p>Compared with the Method section.</p></details></article><article data-search='relapse, renewal, reinstatement, omission training, differential reinforcement of other behavior, extinction how responding was eliminated (omission or extinction), and food during the test 再発、復元効果、復位、省略訓練、他行動分化強化、消去 反応をなくした方法（省略訓練または消去）と、テスト中の餌の有無 omission, no food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase omission10: sessions = 1 dro 10-s phase omission15: sessions = 1 dro 15-s phase omission20: sessions = 1 dro 20-s phase omission25: sessions = 1 dro 25-s phase omission30: sessions = 4 dro 30-s phase test: sessions = 2 ext 省略訓練、テストで餌なし omission, food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase omission10: sessions = 1 dro 10-s phase omission15: sessions = 1 dro 15-s phase omission20: sessions = 1 dro 20-s phase omission25: sessions = 1 dro 25-s phase omission30: sessions = 4 dro 30-s phase test: sessions = 2 rt 30-s 省略訓練、テストで餌あり extinction, no food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase extinction: sessions = 8 ext phase test: sessions = 2 ext 消去、テストで餌なし extinction, food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase extinction: sessions = 8 ext phase test: sessions = 2 rt 30-s 消去、テストで餌あり' data-status='partial'><div class='ref'><h2>Relapse of operant behavior after response elimination with an extinction or an omission contingency</h2><p>Rey, C. N., Thrailkill, E. A., Goldberg, K. L., &amp; Bouton, M. E. (2020). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 1. <span class='doi'>doi:10.1002/jeab.568</span></p></div><div class='dsl'><code title='RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT'>RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+<main><article data-search='conjunctive schedule, fixed interval, fixed ratio the ratio requirement added to a fixed interval of 15 min 論理積スケジュール、固定時隔、固定比率 15 分の固定時隔に加えた比率の要件 first training phase keytraining: sessions = 2 crf phase fixedinterval: fi 15-min @post_blackout(duration=300) 最初の訓練 fixed interval phase fixedinterval: sessions &gt;= 10 fi 15-min @post_blackout(duration=300) @exposures(3) 固定時隔のみ ratio 10 phase conjunctive: sessions &gt;= 10 conj(fi 15-min, fr 10) @post_blackout(duration=300) @exposures(3) @n(1) 比率 10 ratio 40 phase conjunctive: sessions &gt;= 10 conj(fi 15-min, fr 40) @post_blackout(duration=300) @exposures(3) 比率 40 ratio 120 phase conjunctive: sessions &gt;= 10 conj(fi 15-min, fr 120) @post_blackout(duration=300) @exposures(3) 比率 120 ratio 240 phase conjunctive: sessions &gt;= 10 conj(fi 15-min, fr 240) @post_blackout(duration=300) @exposures(1) 比率 240' data-status='dsl'><div class='ref'><h2>A conjunctive schedule of reinforcement</h2><p>Herrnstein, R. J., &amp; Morse, W. H. (1958). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.1958.1-15</span></p></div><div class='dsl'><code title='Conj(FI 15-min, FR 40)'>Conj(FI 15-min, FR 40)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 40)
+  @post_blackout(duration=300) @exposures(3)</pre><small>Ratio 40</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge some'>Works in 2 of 6</span></div><details class='more'><summary>6 conditions</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)</pre></div></section><section><h3>First training</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase KeyTraining:
   sessions = 2
+  CRF
+
+phase FixedInterval:
+  FI 15-min
+  @post_blackout(duration=300)</pre><pre>phase KeyTraining:
+  sessions = 2
+  CRF
+
+phase FixedInterval:
+  FI 15-min
+  @post_blackout(duration=300)</pre></div><details class='phases'><summary>Copy one phase (2)</summary><ul><li><span>KeyTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>CRF</pre></div></li><li><span>FixedInterval</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>FI 15-min</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Fixed interval</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase FixedInterval:
+  sessions &gt;= 10
+  FI 15-min
+  @post_blackout(duration=300) @exposures(3)</pre><pre>phase FixedInterval:
+  sessions &gt;= 10
+  FI 15-min
+  @post_blackout(duration=300) @exposures(3)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Ratio 10</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 10)
+  @post_blackout(duration=300) @exposures(3) @n(1)</pre><pre>phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 10)
+  @post_blackout(duration=300) @exposures(3) @n(1)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Ratio 40</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 40)
+  @post_blackout(duration=300) @exposures(3)</pre><pre>phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 40)
+  @post_blackout(duration=300) @exposures(3)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Ratio 120</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 120)
+  @post_blackout(duration=300) @exposures(3)</pre><pre>phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 120)
+  @post_blackout(duration=300) @exposures(3)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Ratio 240</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;White Carneau&quot;) @n(2) @sex(&quot;male&quot;) @age(&quot;adult&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;)
+@chamber(&quot;turntable compartment&quot;)
+@operandum(&quot;key&quot;, force=&quot;10-15 g&quot;, diameter=&quot;1 inch&quot;)
+@reinforcer(&quot;grain&quot;, type=&quot;unconditioned&quot;, duration=4)
+@pretraining(magazine=&quot;trained to eat from the grain magazine&quot;)
+@session_end(rule=&quot;time_only&quot;, time=300min) @session_days(&quot;daily&quot;)
+
+phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 240)
+  @post_blackout(duration=300) @exposures(1)</pre><pre>phase Conjunctive:
+  sessions &gt;= 10
+  Conj(FI 15-min, FR 240)
+  @post_blackout(duration=300) @exposures(1)</pre></div><dl><dt>Simulation</dt><dd><span class='badge known-issue'>Known error</span> A requirement that has been met is not kept until the other one is met</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the annotations of this page</dd></dl></section><p>Not in the paper: The order of the ratios in each series and when the fixed interval came back; the number of sessions of the first fixed interval (several weeks). The paper gives at least 50 hours for each value: 10 sessions of 5 hours here</p><details class='lab'><summary>Annotations of this page (7)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@age</code></dt><dd>age of the subjects at the start</dd><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@exposures</code></dt><dd>how many times the condition was given</dd><dt><code>@post_blackout</code></dt><dd>blackout after each reinforcer, in seconds</dd><dt><code>@pretraining</code></dt><dd>training before the first phase</dd><dt><code>@session_days</code></dt><dd>sessions per week</dd><dt><code>@sex</code></dt><dd>sex of the subjects</dd></dl></details><p>Compared with the Method section.</p></details></article><article data-search='delayed reinforcement, unsignaled delay, acquisition, response induction, inoperative levers, tandem schedule, random interval, fixed time the delay of reinforcement (ft) on the center lever, with the sum of ri and ft kept at 32 s; presses on six levers without consequences are recorded 遅延強化、信号なし遅延、獲得、反応誘導、強化されないレバー、タンデムスケジュール、ランダム時隔、固定時間 中央のレバーの強化の遅延（ft）。ri と ft の合計は 32 秒に保つ。結果を伴わない 6 本のレバーへの反応も記録する ri 32 s, ft 0 s phase acquisition: sessions = 50 conc(ext, ext, ext, ri 32-s, ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.125) ri 31 s, ft 1 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(ri 31-s, ft 1-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.129) ri 30 s, ft 2 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(ri 30-s, ft 2-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.133) ri 28 s, ft 4 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(ri 28-s, ft 4-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.142) ri 24 s, ft 8 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(ri 24-s, ft 8-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.166) ri 16 s, ft 16 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(ri 16-s, ft 16-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7) @random_timer(every=4s, p=0.25) ri 0 s, ft 32 s phase acquisition: sessions = 50 conc(ext, ext, ext, tand(crf, ft 32-s), ext, ext, ext, cod=0-s) @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2) @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4) @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6) @operandum(&quot;lever_7&quot;, component=7)' data-status='dsl'><div class='ref'><h2>Response induction during the acquisition and maintenance of lever pressing with delayed reinforcement</h2><p>Escobar, R., &amp; Bruner, C. A. (2007). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2007.122-04</span></p></div><div class='dsl'><code title='Conc(EXT, EXT, EXT, Tand(RI 28-s, FT 4-s), EXT, EXT, EXT, COD=0-s)'>Conc(EXT, EXT, EXT, Tand(RI 28-s, FT 4-s), EXT, EXT, EXT, COD=0-s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 28-s, FT 4-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.142)</pre><small>RI 28 s, FT 4 s</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>7 conditions</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)</pre></div></section><section><h3>RI 32 s, FT 0 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, RI 32-s, EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.125)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, RI 32-s, EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.125)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 31 s, FT 1 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 31-s, FT 1-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.129)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 31-s, FT 1-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.129)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 30 s, FT 2 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 30-s, FT 2-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.133)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 30-s, FT 2-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.133)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 28 s, FT 4 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 28-s, FT 4-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.142)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 28-s, FT 4-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.142)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 24 s, FT 8 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 24-s, FT 8-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.166)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 24-s, FT 8-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.166)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 16 s, FT 16 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 16-s, FT 16-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.25)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(RI 16-s, FT 16-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)
+  @random_timer(every=4s, p=0.25)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>RI 0 s, FT 32 s</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(3) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 27 x 26 cm&quot;)
+@operandum(&quot;lever_1&quot;, force=&quot;0.15N&quot;, position=&quot;front panel, 5 cm above the floor, leftmost&quot;)
+@operandum(&quot;lever_2&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_1&quot;)
+@operandum(&quot;lever_3&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_2&quot;)
+@operandum(&quot;lever_4&quot;, force=&quot;0.15N&quot;, position=&quot;center of the front panel&quot;)
+@operandum(&quot;lever_5&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_4&quot;)
+@operandum(&quot;lever_6&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_5&quot;)
+@operandum(&quot;lever_7&quot;, force=&quot;0.15N&quot;, position=&quot;1 mm from lever_6, rightmost&quot;)
+@feeder(&quot;BRS/LVE DDH-020&quot;, position=&quot;tray centered in the rear panel, 4.5 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;25mg&quot;)
+@pretraining(magazine=&quot;response-independent pellets&quot;, criterion=&quot;50 pellets in a row eaten&quot;, lever=&quot;none&quot;)
+@session_end(rule=&quot;first&quot;, time=60min, reinforcers=50) @session_days(7)
+
+phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(CRF, FT 32-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)</pre><pre>phase Acquisition:
+  sessions = 50
+  Conc(EXT, EXT, EXT, Tand(CRF, FT 32-s), EXT, EXT, EXT, COD=0-s)
+  @operandum(&quot;lever_1&quot;, component=1) @operandum(&quot;lever_2&quot;, component=2)
+  @operandum(&quot;lever_3&quot;, component=3) @operandum(&quot;lever_4&quot;, component=4)
+  @operandum(&quot;lever_5&quot;, component=5) @operandum(&quot;lever_6&quot;, component=6)
+  @operandum(&quot;lever_7&quot;, component=7)</pre></div><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><p>Not in the paper: The rate of the pellets in magazine training; whether the houselight was on during sessions</p><details class='lab'><summary>Annotations of this page (8)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@age</code></dt><dd>age of the subjects at the start</dd><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@feeder</code></dt><dd>the device that delivers the reinforcer</dd><dt><code>@housing</code></dt><dd>housing between sessions</dd><dt><code>@pretraining</code></dt><dd>training before the first phase</dd><dt><code>@random_timer</code></dt><dd>how a random schedule is made: every so many seconds, a reinforcer is set up with probability p</dd><dt><code>@session_days</code></dt><dd>sessions per week</dd><dt><code>@sex</code></dt><dd>sex of the subjects</dd></dl></details><p>Compared with the Method section.</p></details></article><article data-search='relapse, renewal, reinstatement, omission training, differential reinforcement of other behavior, extinction, context how responding was eliminated (omission or extinction), food during the test, and the context of the test 再発、復元効果、復位、省略訓練、他行動分化強化、消去、文脈 反応をなくした方法（省略訓練または消去）、テスト中の餌の有無、テストの文脈 omission, no food in the test phase magazinea: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase magazineb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase training: sessions = 8 ri 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) phase omission10: sessions = 1 dro 10-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission15: sessions = 1 dro 15-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission20: sessions = 1 dro 20-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission25: sessions = 1 dro 25-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission30: sessions = 4 dro 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase testa: sessions = 1 ext @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) phase testb: sessions = 1 ext @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) 省略訓練、テストで餌なし omission, food in the test phase magazinea: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase magazineb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase training: sessions = 8 ri 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) phase omission10: sessions = 1 dro 10-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission15: sessions = 1 dro 15-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission20: sessions = 1 dro 20-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission25: sessions = 1 dro 25-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase omission30: sessions = 4 dro 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase testa: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) @random_timer(every=1s, p=0.0333) phase testb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) @random_timer(every=1s, p=0.0333) 省略訓練、テストで餌あり extinction, no food in the test phase magazinea: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase magazineb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase training: sessions = 8 ri 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) phase extinction: sessions = 8 ext @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase testa: sessions = 1 ext @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) phase testb: sessions = 1 ext @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) 消去、テストで餌なし extinction, food in the test phase magazinea: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase magazineb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;) phase training: sessions = 8 ri 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) @random_timer(every=1s, p=0.0333) phase extinction: sessions = 8 ext @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=30min) phase testa: sessions = 1 rt 30-s @context(&quot;a&quot;, cues=&quot;anise, black stripes, even grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) @random_timer(every=1s, p=0.0333) phase testb: sessions = 1 rt 30-s @context(&quot;b&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;) @session_end(rule=&quot;time_only&quot;, time=10min) @random_timer(every=1s, p=0.0333) 消去、テストで餌あり' data-status='dsl'><div class='ref'><h2>Relapse of operant behavior after response elimination with an extinction or an omission contingency</h2><p>Rey, C. N., Thrailkill, E. A., Goldberg, K. L., &amp; Bouton, M. E. (2020). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 1. <span class='doi'>doi:10.1002/jeab.568</span></p></div><div class='dsl'><code title='RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT'>RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)
+
+phase MagazineA:
+  sessions = 1
   RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
 
 phase Training:
   sessions = 8
   RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
 
 phase Omission10:
   sessions = 1
   DRO 10-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission15:
   sessions = 1
   DRO 15-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission20:
   sessions = 1
   DRO 20-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission25:
   sessions = 1
   DRO 25-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission30:
   sessions = 4
   DRO 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
-phase Test:
-  sessions = 2
-  EXT</pre><small>Omission, no food in the test</small></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>4 conditions</summary><section><h3>Omission, no food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
-  sessions = 2
+phase TestA:
+  sessions = 1
+  EXT
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+
+phase TestB:
+  sessions = 1
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)</pre><small>Omission, no food in the test</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>4 conditions</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)</pre></div></section><section><h3>Omission, no food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)
+
+phase MagazineA:
+  sessions = 1
   RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
 
 phase Training:
   sessions = 8
   RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
 
 phase Omission10:
   sessions = 1
   DRO 10-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission15:
   sessions = 1
   DRO 15-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission20:
   sessions = 1
   DRO 20-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission25:
   sessions = 1
   DRO 25-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission30:
   sessions = 4
   DRO 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
-phase Test:
-  sessions = 2
-  EXT</pre></div><details class='phases'><summary>Copy one phase (8)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Omission, food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
-  sessions = 2
+phase TestA:
+  sessions = 1
+  EXT
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+
+phase TestB:
+  sessions = 1
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)</pre><pre>phase MagazineA:
+  sessions = 1
   RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
 
 phase Training:
   sessions = 8
   RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
 
 phase Omission10:
   sessions = 1
   DRO 10-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission15:
   sessions = 1
   DRO 15-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission20:
   sessions = 1
   DRO 20-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission25:
   sessions = 1
   DRO 25-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
 phase Omission30:
   sessions = 4
   DRO 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
-phase Test:
-  sessions = 2
-  RT 30-s</pre></div><details class='phases'><summary>Copy one phase (8)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Extinction, no food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
-  sessions = 2
+phase TestA:
+  sessions = 1
+  EXT
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+
+phase TestB:
+  sessions = 1
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)</pre></div><details class='phases'><summary>Copy one phase (10)</summary><ul><li><span>MagazineA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>MagazineB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>TestA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>TestB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Omission, food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)
+
+phase MagazineA:
+  sessions = 1
   RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
 
 phase Training:
   sessions = 8
   RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
+
+phase Omission10:
+  sessions = 1
+  DRO 10-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission15:
+  sessions = 1
+  DRO 15-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission20:
+  sessions = 1
+  DRO 20-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission25:
+  sessions = 1
+  DRO 25-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission30:
+  sessions = 4
+  DRO 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase TestA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)
+
+phase TestB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)</pre><pre>phase MagazineA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase Training:
+  sessions = 8
+  RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
+
+phase Omission10:
+  sessions = 1
+  DRO 10-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission15:
+  sessions = 1
+  DRO 15-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission20:
+  sessions = 1
+  DRO 20-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission25:
+  sessions = 1
+  DRO 25-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase Omission30:
+  sessions = 4
+  DRO 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase TestA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)
+
+phase TestB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)</pre></div><details class='phases'><summary>Copy one phase (10)</summary><ul><li><span>MagazineA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>MagazineB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>TestA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>TestB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Extinction, no food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)
+
+phase MagazineA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase Training:
+  sessions = 8
+  RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
 
 phase Extinction:
   sessions = 8
   EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
-phase Test:
-  sessions = 2
-  EXT</pre></div><details class='phases'><summary>Copy one phase (4)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><section><h3>Extinction, food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
-  sessions = 2
+phase TestA:
+  sessions = 1
+  EXT
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+
+phase TestB:
+  sessions = 1
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)</pre><pre>phase MagazineA:
+  sessions = 1
   RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
 
 phase Training:
   sessions = 8
   RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
 
 phase Extinction:
   sessions = 8
   EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
 
-phase Test:
-  sessions = 2
-  RT 30-s</pre></div><details class='phases'><summary>Copy one phase (4)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><p>Not in the expression: The two contexts: training in A, elimination in B, tests in both. They are part of the design; the session ends</p><p>Compared with the Method section.</p></details></article><article data-search='resistance to change, behavioral momentum, delayed reinforcement, unsignaled delay, multiple schedule, tandem schedule the unsignaled delay of reinforcement in each component 変化抵抗、行動モメンタム、遅延強化、信号なし遅延、多元スケジュール、タンデムスケジュール 各成分での、信号のない強化の遅延 baseline phase baseline: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) ベースライン' data-status='partial'><div class='ref'><h2>Resistance to change of responding maintained by unsignaled delays to reinforcement: A response-bout analysis</h2><p>Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A. (2006). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2006.47-05</span></p></div><div class='dsl'><code title='Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)'>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Baseline:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge no'>Not yet</span></div><details class='more'><summary>Details</summary><section><h3>Baseline</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Baseline:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div><dl><dt>Simulation</dt><dd><span class='badge no'>Not yet</span> Baseline: Mult parameter BO: the runtime has no blackout between components; running it would silently drop the blackout</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><p>Not in the expression: The tests of resistance to change: presession feeding, food between components, and extinction; component duration (60 s) and the random order of components</p><p>Compared with the Method section.</p></details></article><article data-search='variability, response sequences, lag schedule, signaled reinforcement whether a tone accompanies the reinforcer on a lag-8 schedule for four-response sequences 変動性、反応系列、lag スケジュール、信号つき強化 4 反応の系列に対するlag 8 スケジュールで、強化子に音が伴うかどうか both groups phase magazine: sessions = 2 rt 60-s phase levertraining: sessions = 2 mult(crf, crf) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) phase phase1: sessions = 40 lag(8, length=4) phase phase2: sessions = 40 lag(8, length=4) 両群' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 1. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+phase TestA:
+  sessions = 1
+  EXT
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+
+phase TestB:
+  sessions = 1
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)</pre></div><details class='phases'><summary>Copy one phase (6)</summary><ul><li><span>MagazineA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>MagazineB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>TestA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>TestB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Extinction, food in the test</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Wistar&quot;) @n(8) @sex(&quot;female&quot;) @age(&quot;75-90 days&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;individual&quot;, light_dark=&quot;16:8&quot;)
+@chamber(&quot;med-associates&quot;, model=&quot;ENV-008-VP&quot;, size=&quot;31.75 x 24.13 x 29.21 cm&quot;)
+@operandum(&quot;left_lever&quot;, model=&quot;ENV-112CM&quot;, position=&quot;left of the food cup, 6.3 cm above the floor&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+@counterbalance(&quot;which chambers are A and B; order of MagazineA and MagazineB; order of TestA and TestB&quot;)
+
+phase MagazineA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase Training:
+  sessions = 8
+  RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
+
+phase Extinction:
+  sessions = 8
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase TestA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)
+
+phase TestB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)</pre><pre>phase MagazineA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase MagazineB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333) @retracted(&quot;left_lever&quot;)
+
+phase Training:
+  sessions = 8
+  RI 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+  @random_timer(every=1s, p=0.0333)
+
+phase Extinction:
+  sessions = 8
+  EXT
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=30min)
+
+phase TestA:
+  sessions = 1
+  RT 30-s
+  @context(&quot;A&quot;, cues=&quot;anise, black stripes, even grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)
+
+phase TestB:
+  sessions = 1
+  RT 30-s
+  @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
+  @session_end(rule=&quot;time_only&quot;, time=10min)
+  @random_timer(every=1s, p=0.0333)</pre></div><details class='phases'><summary>Copy one phase (6)</summary><ul><li><span>MagazineA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>MagazineB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>TestA</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>TestB</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><details class='lab'><summary>Annotations of this page (8)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@age</code></dt><dd>age of the subjects at the start</dd><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@context</code></dt><dd>the context a phase is run in, and its cues</dd><dt><code>@counterbalance</code></dt><dd>what was counterbalanced across subjects</dd><dt><code>@housing</code></dt><dd>housing between sessions</dd><dt><code>@random_timer</code></dt><dd>how a random schedule is made: every so many seconds, a reinforcer is set up with probability p</dd><dt><code>@retracted</code></dt><dd>operanda that are withdrawn, and when</dd><dt><code>@sex</code></dt><dd>sex of the subjects</dd></dl></details><p>Compared with the Method section.</p></details></article><article data-search='variability, response sequences, lag schedule, signaled reinforcement whether a tone accompanies the reinforcer on a lag-8 schedule for four-response sequences 変動性、反応系列、lag スケジュール、信号つき強化 4 反応の系列に対する lag 8 スケジュールで、強化子に音が伴うかどうか tone in phase 1 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) フェーズ 1 で音あり tone in phase 2 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) フェーズ 2 で音あり' data-status='dsl'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 1. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+
+phase Magazine:
   sessions = 2
   RT 60-s
+  @retracted(&quot;both levers&quot;)
 
 phase LeverTraining:
   sessions = 2
   Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Pretraining:
   sessions = 6
   Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Phase1:
   sessions = 40
   Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)
 
 phase Phase2:
   sessions = 40
-  Lag(8, length=4)</pre></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge no'>Not yet</span></div><details class='more'><summary>Details</summary><section><h3>Both groups</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)</pre><small>Tone in Phase 1</small></div><div class='state'><span class='badge dsl'>Full</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>2 conditions</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)</pre></div></section><section><h3>Tone in Phase 1</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+
+phase Magazine:
   sessions = 2
   RT 60-s
+  @retracted(&quot;both levers&quot;)
 
 phase LeverTraining:
   sessions = 2
   Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Pretraining:
   sessions = 6
   Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Phase1:
   sessions = 40
   Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)
 
 phase Phase2:
   sessions = 40
-  Lag(8, length=4)</pre></div><details class='phases'><summary>Copy one phase (5)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge no'>Not yet</span> Pretraining: two operanda: this check has one</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text says Lag 4 for Lag(8, length=4)</dd></dl></section><p>Not in the expression: The tone, which is the variable under study; lever retraction and the 3-s intertrial interval; the session ends</p><p>Compared with the Method section.</p></details></article><article data-search='variability, response sequences, threshold schedule, signaled reinforcement the same tone on a threshold variability schedule 変動性、反応系列、閾値スケジュール、信号つき強化 閾値による変動性スケジュールでの、同じ音 training before the threshold schedule phase magazine: sessions = 2 rt 60-s phase levertraining: sessions = 2 mult(crf, crf) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) 閾値スケジュールの前の訓練' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 2. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)</pre><pre>phase Magazine:
   sessions = 2
   RT 60-s
+  @retracted(&quot;both levers&quot;)
 
 phase LeverTraining:
   sessions = 2
   Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Pretraining:
   sessions = 6
-  Conc(RI 30-s, RI 30-s)</pre></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge no'>Not yet</span></div><details class='more'><summary>Details</summary><section><h3>Training before the threshold schedule</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Phase1:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)
+
+phase Phase2:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)</pre></div><details class='phases'><summary>Copy one phase (5)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text says Lag 4 for Lag(8, length=4) / The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><section><h3>Tone in Phase 2</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+
+phase Magazine:
   sessions = 2
   RT 60-s
+  @retracted(&quot;both levers&quot;)
 
 phase LeverTraining:
   sessions = 2
   Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
 
 phase Pretraining:
   sessions = 6
-  Conc(RI 30-s, RI 30-s)</pre></div><details class='phases'><summary>Copy one phase (3)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge no'>Not yet</span> Pretraining: two operanda: this check has one</dd><dt>Procedure text</dt><dd><span class='badge ok'>Works</span></dd></dl></section><p>Not in the expression: The threshold schedule: a sequence is reinforced when its relative frequency in the session is below 50%; the tone; the intertrial interval; the session ends</p><p>Compared with the Method section.</p></details></article></main>
-<footer><p>Full: every schedule and the variable under study are in the expression. Partial: something is missing, and Details says what.</p>
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Phase1:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+
+phase Phase2:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)</pre><pre>phase Magazine:
+  sessions = 2
+  RT 60-s
+  @retracted(&quot;both levers&quot;)
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Phase1:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+
+phase Phase2:
+  sessions = 40
+  Lag(8, length=4)
+  @session(trials=100) @iti(duration=3) @lag_history(&quot;starts over each session&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)</pre></div><details class='phases'><summary>Copy one phase (5)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text says Lag 4 for Lag(8, length=4) / The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><p>Not in the paper: A changeover delay in the concurrent schedule; how the components of the multiple schedule alternated; the length of the magazine sessions</p><details class='lab'><summary>Annotations of this page (10)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@age</code></dt><dd>age of the subjects at the start</dd><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@feeder</code></dt><dd>the device that delivers the reinforcer</dd><dt><code>@housing</code></dt><dd>housing between sessions</dd><dt><code>@iti</code></dt><dd>intertrial interval, in seconds</dd><dt><code>@lag_history</code></dt><dd>when the sequences that are compared start over</dd><dt><code>@retracted</code></dt><dd>operanda that are withdrawn, and when</dd><dt><code>@session</code></dt><dd>trials in a session</dd><dt><code>@sex</code></dt><dd>sex of the subjects</dd><dt><code>@signal</code></dt><dd>a stimulus given together with the reinforcer</dd></dl></details><p>Compared with the Method section.</p></details></article><article data-search='resistance to change, behavioral momentum, delayed reinforcement, unsignaled delay, multiple schedule, tandem schedule, extinction, prefeeding the unsignaled delay of reinforcement in each component, and what disrupts responding 変化抵抗、行動モメンタム、遅延強化、信号なし遅延、多元スケジュール、タンデムスケジュール、消去、セッション前の給餌 各成分での信号のない強化の遅延と、反応を妨げる操作 baselines and the tests with prefeeding and extinction phase baseline: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase prefeeding: sessions = 5 mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) @prefeeding(amount=&quot;30 g&quot;, before=30min) phase baseline2: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase extinction: sessions = 5 mult(ext, ext, ext, bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) ベースラインと、給餌・消去のテスト' data-status='partial'><div class='ref'><h2>Resistance to change of responding maintained by unsignaled delays to reinforcement: A response-bout analysis</h2><p>Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A. (2006). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2006.47-05</span></p></div><div class='dsl'><code title='Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)'>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@component(duration=60s, order=&quot;random&quot;, max_in_a_row=2, per_session=12, end=&quot;after a delay or food in progress&quot;, unobtained=&quot;kept for the next time&quot;)
+@session_days(7)
+
+phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge no'>Not yet</span></div><details class='more'><summary>Details</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@component(duration=60s, order=&quot;random&quot;, max_in_a_row=2, per_session=12, end=&quot;after a delay or food in progress&quot;, unobtained=&quot;kept for the next time&quot;)
+@session_days(7)</pre></div></section><section><h3>Baselines and the tests with prefeeding and extinction</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@component(duration=60s, order=&quot;random&quot;, max_in_a_row=2, per_session=12, end=&quot;after a delay or food in progress&quot;, unobtained=&quot;kept for the next time&quot;)
+@session_days(7)
+
+phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre><pre>phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><details class='phases'><summary>Copy one phase (4)</summary><ul><li><span>Baseline</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Prefeeding</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Baseline2</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(EXT, EXT, EXT, BO=20s)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge no'>Not yet</span> Baseline: Mult parameter BO: the runtime has no blackout between components; running it would silently drop the blackout; Prefeeding: Mult parameter BO: the runtime has no blackout between components; running it would silently drop the blackout; Baseline2: Mult parameter BO: the runtime has no blackout between components; running it would silently drop the blackout; Extinction: Mult parameter BO: the runtime has no blackout between components; running it would silently drop the blackout</dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the annotations of this page</dd></dl></section><p>Not in the expression: Two tests of 5 sessions with food between components, on VT 15-s after the prefeeding test and VT 5-s after the extinction test, each after its own baseline. The language has no schedule for the time between components</p><details class='lab'><summary>Annotations of this page (6)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@component</code></dt><dd>duration, order and number of the components of a multiple schedule</dd><dt><code>@feeder</code></dt><dd>the device that delivers the reinforcer</dd><dt><code>@housing</code></dt><dd>housing between sessions</dd><dt><code>@prefeeding</code></dt><dd>food given before the session</dd><dt><code>@session_days</code></dt><dd>sessions per week</dd></dl></details><p>Compared with the Method section.</p></details></article><article data-search='variability, response sequences, threshold schedule, signaled reinforcement the same tone on a threshold variability schedule 変動性、反応系列、閾値スケジュール、信号つき強化 閾値による変動性スケジュールでの、同じ音 training before the threshold schedule phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) 閾値スケジュールの前の訓練' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, Experiment 2. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)</code><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(16) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+
+phase Magazine:
+  sessions = 2
+  RT 60-s
+  @retracted(&quot;both levers&quot;)
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)</pre></div><div class='state'><span class='badge partial'>Partial</span></div><div class='sim'><span class='label'>Simulation </span><span class='badge ok'>Works</span></div><details class='more'><summary>Details</summary><section><h3>Common to all conditions</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(16) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)</pre></div></section><section><h3>Training before the threshold schedule</h3><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(16) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+@body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
+@chamber(&quot;campden-instruments&quot;)
+@operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;between the levers&quot;)
+@reinforcer(&quot;food pellet&quot;, type=&quot;unconditioned&quot;, magnitude=&quot;45mg&quot;)
+
+phase Magazine:
+  sessions = 2
+  RT 60-s
+  @retracted(&quot;both levers&quot;)
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)</pre><pre>phase Magazine:
+  sessions = 2
+  RT 60-s
+  @retracted(&quot;both levers&quot;)
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+  @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2)
+  @session_end(rule=&quot;time_only&quot;, time=20min)</pre></div><details class='phases'><summary>Copy one phase (3)</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='Copy the expression' title='Copy'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li></ul></details><dl><dt>Simulation</dt><dd><span class='badge ok'>Works</span></dd><dt>Procedure text</dt><dd><span class='badge known-issue'>Known error</span> The generated text does not say which operandum or stimulus goes with which schedule / The generated text leaves out the session ends of single phases / The generated text leaves out the annotations of this page</dd></dl></section><p>Not in the expression: The two phases of 40 sessions on the threshold schedule: a sequence of four responses is reinforced when its relative frequency in the session is below 50%, with the tone in one of the phases. The language has no threshold schedule</p><p>Not in the paper: How the sessions on the threshold schedule ended; a changeover delay in the concurrent schedule</p><details class='lab'><summary>Annotations of this page (6)</summary><p>Annotations that contingency-dsl-py does not include. <a href='https://github.com/OperantKit/contingency-dsl-py#your-own-annotations'>Register them</a> to read the whole expression:</p><dl><dt><code>@age</code></dt><dd>age of the subjects at the start</dd><dt><code>@body_weight</code></dt><dd>body weight kept during the experiment</dd><dt><code>@feeder</code></dt><dd>the device that delivers the reinforcer</dd><dt><code>@housing</code></dt><dd>housing between sessions</dd><dt><code>@retracted</code></dt><dd>operanda that are withdrawn, and when</dd><dt><code>@sex</code></dt><dd>sex of the subjects</dd></dl></details><p>Compared with the Method section.</p></details></article></main>
+<footer><p>Full: the subjects, the apparatus, every phase and the end of the sessions are in the expression, as far as the paper reports them. Partial: the language cannot write a part, and Details says which.</p>
 <p>The expressions are our reading and the authors have not confirmed them. Read the original paper before you use a procedure. <a href="https://github.com/OperantKit/hub/issues">Report an error or ask for a correction or removal</a></p></footer>
 <script>
 const q = document.getElementById('q'), keys = [...document.querySelectorAll('button.key')], n = document.getElementById('n'), all = [...document.querySelectorAll('article')];
