@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OperantKit Hub</title><meta name="description" content="強化スケジュールの論文の実験を contingency-dsl の式で書いた一覧。">
+<link rel="alternate" hreflang="en" href="https://operantkit.github.io/hub/"><link rel="alternate" hreflang="ja" href="https://operantkit.github.io/hub/ja/"><style>
+:root { color-scheme: light dark; --line: #8884; --soft: #8881; --dim: light-dark(#555, #aaa); --link: light-dark(#1a0dab, #8ab4f8) }
+* { box-sizing: border-box }
+body { font: 15px/1.5 system-ui, sans-serif; max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px }
+h1 { font-size: 24px; margin: 0 } h2 { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0 } h3 { font-size: 15px; margin: 0 0 4px }
+p { margin: 4px 0; max-width: 80ch } a { color: var(--link) }
+.top { display: flex; justify-content: space-between; align-items: baseline }
+.find { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 16px 0 8px }
+input[type=search] { font: inherit; font-size: 16px; flex: 1 1 320px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit }
+.head, article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 90px 130px; gap: 2px 20px; align-items: start }
+.head { color: var(--dim); font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--line) }
+article { padding: 14px 0; border-bottom: 1px solid var(--line) } article[hidden] { display: none }
+.ref p { color: var(--dim); font-size: 13px; margin: 2px 0 0 }
+.dsl { display: grid; grid-template-columns: minmax(0, max-content) 28px; gap: 0 6px; align-items: center; min-width: 0 } .dsl code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
+.dsl small { grid-column: 1 / -1; color: var(--dim); font-size: 13px }
+code, pre { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace }
+.state, .sim { font-size: 13px; padding-top: 2px } .sim .label { display: none }
+.more { grid-column: 1 / -1; font-size: 14px } summary { cursor: pointer; color: var(--link); width: fit-content; font-size: 13px; padding: 2px 0 }
+.more section { margin: 12px 0 16px } .code { position: relative; background: var(--soft); border-radius: 6px; max-width: 80ch } .code pre { margin: 0; padding: 10px 44px 10px 12px; overflow-x: auto }
+.copy { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer }
+.copy:hover { background: var(--soft); color: inherit } .copy.done { color: light-dark(#137333, #81c995) } .code .copy { position: absolute; top: 6px; right: 6px }
+.phases ul { list-style: none; margin: 4px 0; padding: 0; max-width: 80ch } .phases li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center; margin: 4px 0 }
+dl { display: grid; grid-template-columns: 120px minmax(0, 80ch); gap: 2px 12px; margin: 8px 0; font-size: 13px } dt { color: var(--dim) } dd { margin: 0; overflow-wrap: anywhere }
+.badge { display: inline-block; font-size: 12px; line-height: 1.6; padding: 0 9px; border-radius: 99px; white-space: nowrap; background: #8883; color: light-dark(#444, #ccc) }
+.badge.dsl, .badge.ok { background: light-dark(#d7f0dd, #173d24); color: light-dark(#0d5a26, #8fdba6) }
+.badge.partial, .badge.some { background: light-dark(#fdeecb, #42330d); color: light-dark(#6b4a00, #f0cd7a) }
+.badge.known-issue { background: light-dark(#fbdcd9, #4a1d1a); color: light-dark(#8c1d14, #f5aaa3) }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; margin: 0 0 14px } .key { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 99px; padding: 3px 9px 3px 4px }
+button.key { cursor: pointer; border-color: var(--line) } button.key[aria-pressed=true] { border-color: currentColor } .doi { user-select: all; overflow-wrap: anywhere }
+footer { color: var(--dim); font-size: 13px; margin-top: 24px }
+@media (max-width: 760px) { .head { display: none } article { grid-template-columns: auto auto 1fr } .ref, .dsl { grid-column: 1 / -1 } .dsl { margin: 4px 0 } .sim .label { display: inline } .phases li { grid-template-columns: 1fr } }
+</style></head><body>
+<div class="top"><h1>OperantKit Hub</h1><a href='../' hreflang='en' lang='en'>English</a></div><p>実験の手続きを探し、<a href='https://github.com/OperantKit/contingency-dsl'>contingency-dsl</a> の式としてコピーできます。<a href='https://github.com/OperantKit'>OperantKit</a> の一部です。</p>
+<div class="find"><input id="q" type="search" aria-label="手続きを検索" placeholder="手続きを検索：遅延強化、再発、FI、Conj"></div>
+<div class="keys" aria-label="書けた範囲で絞り込む"><button type='button' class='key' data-status='dsl' aria-pressed='false'><span class='badge dsl'>全部</span></button><button type='button' class='key' data-status='partial' aria-pressed='false'><span class='badge partial'>一部</span></button></div>
+<div class="head"><span>論文</span><span>式</span><span>書けた範囲</span><span>シミュレーション</span></div>
+<p id="n" aria-live="polite"></p>
+<main><article data-search='conjunctive schedule, fixed interval, fixed ratio the ratio requirement added to a fixed interval of 15 min 連言スケジュール、固定時隔、固定比率 15 分の固定時隔に加えた比率の要件 fixed interval fi 15-min 固定時隔のみ ratio 10 conj(fi 15-min, fr 10) 比率 10 ratio 40 conj(fi 15-min, fr 40) 比率 40 ratio 120 conj(fi 15-min, fr 120) 比率 120 ratio 240 conj(fi 15-min, fr 240) 比率 240' data-status='dsl'><div class='ref'><h2>A conjunctive schedule of reinforcement</h2><p>Herrnstein, R. J., &amp; Morse, W. H. (1958). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.1958.1-15</span></p></div><div class='dsl'><code title='Conj(FI 15-min, FR 40)'>Conj(FI 15-min, FR 40)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>Conj(FI 15-min, FR 40)</pre><small>比率 40</small></div><div class='state'><span class='badge dsl'>全部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge some'>5 件中 1 件が動く</span></div><details class='more'><summary>5 条件</summary><section><h3>固定時隔のみ</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>FI 15-min</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>比率 10</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 10)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge known-issue'>既知の誤り</span> 先に満たした要件が、もう一方を満たすまで保持されない</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>比率 40</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 40)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge known-issue'>既知の誤り</span> 先に満たした要件が、もう一方を満たすまで保持されない</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>比率 120</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 120)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge known-issue'>既知の誤り</span> 先に満たした要件が、もう一方を満たすまで保持されない</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>比率 240</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conj(FI 15-min, FR 240)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge known-issue'>既知の誤り</span> 先に満たした要件が、もう一方を満たすまで保持されない</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><p>式に入っていないもの：各強化子の後の 5 分のタイムアウト。最初の訓練（すべてのつつき反応を強化する 2 セッション）。値の順序と、固定時隔への戻し。1 羽は比率 10 を受けていない</p><p>方法の節と照らした。</p></details></article><article data-search='delayed reinforcement, unsignaled delay, acquisition, tandem schedule, random interval, fixed time the delay of reinforcement (ft), with the sum of ri and ft kept at 32 s 遅延強化、信号なし遅延、獲得、タンデムスケジュール、ランダム時隔、固定時間 強化の遅延（ft）。ri と ft の合計は 32 秒に保つ ri 32 s, ft 0 s phase acquisition: sessions = 50 ri 32-s ri 31 s, ft 1 s phase acquisition: sessions = 50 tand(ri 31-s, ft 1-s) ri 30 s, ft 2 s phase acquisition: sessions = 50 tand(ri 30-s, ft 2-s) ri 28 s, ft 4 s phase acquisition: sessions = 50 tand(ri 28-s, ft 4-s) ri 24 s, ft 8 s phase acquisition: sessions = 50 tand(ri 24-s, ft 8-s) ri 16 s, ft 16 s phase acquisition: sessions = 50 tand(ri 16-s, ft 16-s) ri 0 s, ft 32 s phase acquisition: sessions = 50 tand(crf, ft 32-s)' data-status='dsl'><div class='ref'><h2>Response induction during the acquisition and maintenance of lever pressing with delayed reinforcement</h2><p>Escobar, R., &amp; Bruner, C. A. (2007). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2007.122-04</span></p></div><div class='dsl'><code title='Tand(RI 28-s, FT 4-s)'>Tand(RI 28-s, FT 4-s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Acquisition:
+  sessions = 50
+  Tand(RI 28-s, FT 4-s)</pre><small>RI 28 s, FT 4 s</small></div><div class='state'><span class='badge dsl'>全部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge ok'>動く</span></div><details class='more'><summary>7 条件</summary><section><h3>RI 32 s, FT 0 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  RI 32-s</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 31 s, FT 1 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(RI 31-s, FT 1-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 30 s, FT 2 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(RI 30-s, FT 2-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 28 s, FT 4 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(RI 28-s, FT 4-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 24 s, FT 8 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(RI 24-s, FT 8-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 16 s, FT 16 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(RI 16-s, FT 16-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>RI 0 s, FT 32 s</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Acquisition:
+  sessions = 50
+  Tand(CRF, FT 32-s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><p>式に入っていないもの：押しても何も起きず、反応だけを記録した 6 本のレバー。マガジン訓練。セッションの終わり（1 時間または 50 強化子）。各 RI を作った T と p</p><p>方法の節と照らした。</p></details></article><article data-search='relapse, renewal, reinstatement, omission training, differential reinforcement of other behavior, extinction how responding was eliminated (omission or extinction), and food during the test 再発、復元効果、復位、除去訓練、他行動分化強化、消去 反応をなくした方法（除去訓練または消去）と、テスト中の餌の有無 omission, no food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase omission10: sessions = 1 dro 10-s phase omission15: sessions = 1 dro 15-s phase omission20: sessions = 1 dro 20-s phase omission25: sessions = 1 dro 25-s phase omission30: sessions = 4 dro 30-s phase test: sessions = 2 ext 除去訓練、テストで餌なし omission, food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase omission10: sessions = 1 dro 10-s phase omission15: sessions = 1 dro 15-s phase omission20: sessions = 1 dro 20-s phase omission25: sessions = 1 dro 25-s phase omission30: sessions = 4 dro 30-s phase test: sessions = 2 rt 30-s 除去訓練、テストで餌あり extinction, no food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase extinction: sessions = 8 ext phase test: sessions = 2 ext 消去、テストで餌なし extinction, food in the test phase magazine: sessions = 2 rt 30-s phase training: sessions = 8 ri 30-s phase extinction: sessions = 8 ext phase test: sessions = 2 rt 30-s 消去、テストで餌あり' data-status='partial'><div class='ref'><h2>Relapse of operant behavior after response elimination with an extinction or an omission contingency</h2><p>Rey, C. N., Thrailkill, E. A., Goldberg, K. L., &amp; Bouton, M. E. (2020). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 1. <span class='doi'>doi:10.1002/jeab.568</span></p></div><div class='dsl'><code title='RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT'>RT 30-s → RI 30-s → DRO 10-s → DRO 15-s → DRO 20-s → DRO 25-s → DRO 30-s → EXT</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+  sessions = 2
+  RT 30-s
+
+phase Training:
+  sessions = 8
+  RI 30-s
+
+phase Omission10:
+  sessions = 1
+  DRO 10-s
+
+phase Omission15:
+  sessions = 1
+  DRO 15-s
+
+phase Omission20:
+  sessions = 1
+  DRO 20-s
+
+phase Omission25:
+  sessions = 1
+  DRO 25-s
+
+phase Omission30:
+  sessions = 4
+  DRO 30-s
+
+phase Test:
+  sessions = 2
+  EXT</pre><small>除去訓練、テストで餌なし</small></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge ok'>動く</span></div><details class='more'><summary>4 条件</summary><section><h3>除去訓練、テストで餌なし</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 30-s
+
+phase Training:
+  sessions = 8
+  RI 30-s
+
+phase Omission10:
+  sessions = 1
+  DRO 10-s
+
+phase Omission15:
+  sessions = 1
+  DRO 15-s
+
+phase Omission20:
+  sessions = 1
+  DRO 20-s
+
+phase Omission25:
+  sessions = 1
+  DRO 25-s
+
+phase Omission30:
+  sessions = 4
+  DRO 30-s
+
+phase Test:
+  sessions = 2
+  EXT</pre></div><details class='phases'><summary>フェーズごとにコピー（8）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>除去訓練、テストで餌あり</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 30-s
+
+phase Training:
+  sessions = 8
+  RI 30-s
+
+phase Omission10:
+  sessions = 1
+  DRO 10-s
+
+phase Omission15:
+  sessions = 1
+  DRO 15-s
+
+phase Omission20:
+  sessions = 1
+  DRO 20-s
+
+phase Omission25:
+  sessions = 1
+  DRO 25-s
+
+phase Omission30:
+  sessions = 4
+  DRO 30-s
+
+phase Test:
+  sessions = 2
+  RT 30-s</pre></div><details class='phases'><summary>フェーズごとにコピー（8）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Omission10</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 10-s</pre></div></li><li><span>Omission15</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 15-s</pre></div></li><li><span>Omission20</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 20-s</pre></div></li><li><span>Omission25</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 25-s</pre></div></li><li><span>Omission30</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>DRO 30-s</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>消去、テストで餌なし</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 30-s
+
+phase Training:
+  sessions = 8
+  RI 30-s
+
+phase Extinction:
+  sessions = 8
+  EXT
+
+phase Test:
+  sessions = 2
+  EXT</pre></div><details class='phases'><summary>フェーズごとにコピー（4）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><section><h3>消去、テストで餌あり</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 30-s
+
+phase Training:
+  sessions = 8
+  RI 30-s
+
+phase Extinction:
+  sessions = 8
+  EXT
+
+phase Test:
+  sessions = 2
+  RT 30-s</pre></div><details class='phases'><summary>フェーズごとにコピー（4）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li><li><span>Training</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RI 30-s</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>EXT</pre></div></li><li><span>Test</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 30-s</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><p>式に入っていないもの：2 つの文脈（訓練は A、反応をなくす段階は B、テストは両方）。これは実験計画の一部。セッションの終わり</p><p>方法の節と照らした。</p></details></article><article data-search='resistance to change, behavioral momentum, delayed reinforcement, unsignaled delay, multiple schedule, tandem schedule the unsignaled delay of reinforcement in each component 変化抵抗、行動モメンタム、遅延強化、信号なし遅延、多元スケジュール、タンデムスケジュール 各成分での、信号のない強化の遅延 baseline phase baseline: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) ベースライン' data-status='partial'><div class='ref'><h2>Resistance to change of responding maintained by unsignaled delays to reinforcement: A response-bout analysis</h2><p>Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A. (2006). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2006.47-05</span></p></div><div class='dsl'><code title='Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)'>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge no'>未対応</span></div><details class='more'><summary>詳細</summary><section><h3>ベースライン</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div><dl><dt>シミュレーション</dt><dd><span class='badge no'>未対応</span> Baseline: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><p>式に入っていないもの：変化抵抗のテスト（セッション前の給餌、成分間の餌、消去）。成分の長さ（60 秒）と、成分の無作為な順序</p><p>方法の節と照らした。</p></details></article><article data-search='variability, response sequences, lag schedule, signaled reinforcement whether a tone accompanies the reinforcer on a lag-8 schedule for four-response sequences 変動性、反応系列、ラグスケジュール、信号つき強化 4 反応の系列に対するラグ 8 スケジュールで、強化子に音が伴うかどうか both groups phase magazine: sessions = 2 rt 60-s phase levertraining: sessions = 2 mult(crf, crf) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) phase phase1: sessions = 40 lag(8, length=4) phase phase2: sessions = 40 lag(8, length=4) 両群' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 1. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+  sessions = 2
+  RT 60-s
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+
+phase Phase1:
+  sessions = 40
+  Lag(8, length=4)
+
+phase Phase2:
+  sessions = 40
+  Lag(8, length=4)</pre></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge no'>未対応</span></div><details class='more'><summary>詳細</summary><section><h3>両群</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 60-s
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)
+
+phase Phase1:
+  sessions = 40
+  Lag(8, length=4)
+
+phase Phase2:
+  sessions = 40
+  Lag(8, length=4)</pre></div><details class='phases'><summary>フェーズごとにコピー（5）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge no'>未対応</span> Pretraining: オペランダムが 2 つある。この検査は 1 つだけに対応する</dd><dt>手続きの文章</dt><dd><span class='badge known-issue'>既知の誤り</span> Lag(8, length=4) に対して、生成した文章が Lag 4 と書く</dd></dl></section><p>式に入っていないもの：調べた変数である音。レバーの引き込みと 3 秒の試行間間隔。セッションの終わり</p><p>方法の節と照らした。</p></details></article><article data-search='variability, response sequences, threshold schedule, signaled reinforcement the same tone on a threshold variability schedule 変動性、反応系列、閾値スケジュール、信号つき強化 閾値による変動性スケジュールでの、同じ音 training before the threshold schedule phase magazine: sessions = 2 rt 60-s phase levertraining: sessions = 2 mult(crf, crf) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) 閾値スケジュールの前の訓練' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 2. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>phase Magazine:
+  sessions = 2
+  RT 60-s
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)</pre></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge no'>未対応</span></div><details class='more'><summary>詳細</summary><section><h3>閾値スケジュールの前の訓練</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>phase Magazine:
+  sessions = 2
+  RT 60-s
+
+phase LeverTraining:
+  sessions = 2
+  Mult(CRF, CRF)
+
+phase Pretraining:
+  sessions = 6
+  Conc(RI 30-s, RI 30-s)</pre></div><details class='phases'><summary>フェーズごとにコピー（3）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge no'>未対応</span> Pretraining: オペランダムが 2 つある。この検査は 1 つだけに対応する</dd><dt>手続きの文章</dt><dd><span class='badge ok'>動く</span></dd></dl></section><p>式に入っていないもの：閾値スケジュール（セッション内の相対頻度が 50% 未満の系列を強化する）。音。試行間間隔。セッションの終わり</p><p>方法の節と照らした。</p></details></article></main>
+<footer><p>全部：すべてのスケジュールと、調べた変数が式に入っています。一部：足りないものがあり、詳細に書いてあります。</p>
+<p>式は私たちが論文を読んで書いたもので、著者の確認は受けていません。手続きを使う前に、原典を読んでください。 <a href="https://github.com/OperantKit/hub/issues">誤りの報告、訂正や取り下げの依頼</a></p></footer>
+<script>
+const q = document.getElementById('q'), keys = [...document.querySelectorAll('button.key')], n = document.getElementById('n'), all = [...document.querySelectorAll('article')];
+function show() { const words = q.value.toLowerCase().split(/[\s、,]+/).filter(Boolean), on = keys.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.status); let k = 0;
+  for (const a of all) { const hit = words.every(x => a.dataset.search.includes(x)) && (!on.length || on.includes(a.dataset.status)); a.hidden = !hit; k += hit; }
+  n.textContent = k ? '' : '該当なし'; }
+q.addEventListener('input', show); for (const b of keys) b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); show(); }); show();
+for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.nextElementSibling.textContent); b.classList.add('done'); b.title = 'コピーしました'; } catch { b.title = 'コピーできませんでした'; }
+  setTimeout(() => { b.classList.remove('done'); b.title = 'コピー'; }, 1500); });
+</script></body></html>
