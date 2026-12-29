@@ -2,7 +2,7 @@
 
 :gb: [English README](README.md)
 
-**<https://operantkit.github.io/hub/ja/>**
+**<https://operantkit.github.io/hub/ja/>**（[English](https://operantkit.github.io/hub/)）
 
 強化スケジュールの論文の実験を [contingency-dsl](https://github.com/OperantKit/contingency-dsl) の式で書いた一覧です。手続きを探し、式で読み、コピーしてパラメータを変えられます。
 

@@ -2,7 +2,7 @@
 
 :jp: [日本語版 README](README.ja.md)
 
-**<https://operantkit.github.io/hub/>**
+**<https://operantkit.github.io/hub/>** ([日本語](https://operantkit.github.io/hub/ja/))
 
 Published experiments on schedules of reinforcement, written in [contingency-dsl](https://github.com/OperantKit/contingency-dsl). Search for a procedure, read it as an expression, copy it, and change the parameters.
 
