@@ -1245,138 +1245,7 @@ experiment Extinction_food_in_the_test:
     RT 30-s
     @context(&quot;B&quot;, cues=&quot;coconut, dark dots, uneven grid&quot;)
     @session_end(rule=&quot;time_only&quot;, time=10min)
-    @random_timer(every=1s, p=0.0333)</pre></div></section></div></details></article><article data-search='resistance to change, behavioral momentum, delayed reinforcement, unsignaled delay, multiple schedule, tandem schedule, extinction, prefeeding the unsignaled delay of reinforcement in each component, and what disrupts responding 変化抵抗、行動モメンタム、遅延強化、信号なし遅延、多元スケジュール、タンデムスケジュール、消去、セッション前の給餌 各成分での信号のない強化の遅延と、反応を妨げる操作 baselines and the tests with prefeeding and extinction phase baseline: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase prefeeding: sessions = 5 mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) @prefeeding(amount=&quot;30 g&quot;, before=30min) phase baseline2: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase extinction: sessions = 5 mult(ext, ext, ext, bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) ベースラインと、給餌・消去のテスト' data-status='partial'><div class='ref'><h2>Resistance to change of responding maintained by unsignaled delays to reinforcement: A response-bout analysis</h2><p>Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A. (2006). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2006.47-05</span></p></div><div class='dsl'><code title='Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)'>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
-@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
-@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
-@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
-@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
-@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
-@algorithm(&quot;fleshler-hoffman&quot;, n=13)
-@session_days(7)
-
-phase Baseline:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Prefeeding:
-  sessions = 5
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-  @prefeeding(amount=&quot;30 g&quot;, before=30min)
-
-phase Baseline2:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Extinction:
-  sessions = 5
-  Mult(EXT, EXT, EXT, BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge no'>未対応</span></div><details class='more'><summary>詳細</summary><div class='both'><div><section><h3>全条件に共通</h3><div class='code'><pre>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
-@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
-@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
-@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
-@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
-@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
-@algorithm(&quot;fleshler-hoffman&quot;, n=13)
-@session_days(7)</pre></div></section><section><h3>ベースラインと、給餌・消去のテスト</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
-@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
-@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
-@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
-@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
-@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
-@algorithm(&quot;fleshler-hoffman&quot;, n=13)
-@session_days(7)
-
-phase Baseline:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Prefeeding:
-  sessions = 5
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-  @prefeeding(amount=&quot;30 g&quot;, before=30min)
-
-phase Baseline2:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Extinction:
-  sessions = 5
-  Mult(EXT, EXT, EXT, BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre><pre>phase Baseline:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Prefeeding:
-  sessions = 5
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-  @prefeeding(amount=&quot;30 g&quot;, before=30min)
-
-phase Baseline2:
-  sessions &gt;= 6
-  stable(visual)
-  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-phase Extinction:
-  sessions = 5
-  Mult(EXT, EXT, EXT, BO=20s)
-  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><details class='phases'><summary>フェーズごとにコピー（4）</summary><ul><li><span>Baseline</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Prefeeding</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Baseline2</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(EXT, EXT, EXT, BO=20s)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge no'>未対応</span> Baseline: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Prefeeding: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Baseline2: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Extinction: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける</dd><dt>手続きの文章</dt><dd><span class='badge known-issue'>既知の誤り</span> どのオペランダムや刺激がどのスケジュールに対応するかが、生成した文章に出ない / 生成した文章に出ない注釈： @body_weight, @feeder, @housing, @prefeeding, @session_days</dd></dl></section><p>式に入っていないもの：成分の間に餌を出すテスト 2 つ（各 5 セッション）。給餌のテストの後に VT 15 秒、消去のテストの後に VT 5 秒で、それぞれの前にベースラインがある。成分の間の時間にスケジュールを置く書き方が言語にない。Mult には成分の出し方の引数もない：各成分は 60 秒で 1 セッションに 12 回ずつ、同じ成分が 3 回以上続かない無作為な順序。遅延や餌の途中で時間が来たら、終わるまで成分を続ける。用意されて得られなかった強化子は、その成分の次の回に持ち越す</p><p>方法の節と照らした。</p></div><section class='all'><h3>実験の全部</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>-- Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A.
--- (2006). doi:10.1901/jeab.2006.47-05. Experiment
-
-@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
-@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
-@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
-@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
-@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
-@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
-@algorithm(&quot;fleshler-hoffman&quot;, n=13)
-@session_days(7)
-
-experiment Baselines_and_the_tests_with_prefeeding_and_extinction:
-  phase Baseline:
-    sessions &gt;= 6
-    stable(visual)
-    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-  phase Prefeeding:
-    sessions = 5
-    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-    @prefeeding(amount=&quot;30 g&quot;, before=30min)
-
-  phase Baseline2:
-    sessions &gt;= 6
-    stable(visual)
-    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
-    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
-  phase Extinction:
-    sessions = 5
-    Mult(EXT, EXT, EXT, BO=20s)
-    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
-
--- Not in the expression: Two tests of 5 sessions with food between
--- components, on VT 15-s after the prefeeding test and VT 5-s after the
--- extinction test, each after its own baseline. The language has no
--- schedule for the time between components, and Mult has no parameters for
--- its components: 60 s each, 12 of each in a session, in random order with
--- no more than two of the same in a row; a component goes on until a delay
--- or food in progress ends, and a reinforcer that was set up and not
--- obtained is kept for its next presentation</pre></div></section></div></details></article><article data-search='variability, response sequences, lag schedule, signaled reinforcement whether a tone accompanies the reinforcer on a lag-8 schedule for four-response sequences 変動性、反応系列、lag スケジュール、信号つき強化 4 反応の系列に対する lag 8 スケジュールで、強化子に音が伴うかどうか tone in phase 1 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) フェーズ 1 で音あり tone in phase 2 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) フェーズ 2 で音あり' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 1. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+    @random_timer(every=1s, p=0.0333)</pre></div></section></div></details></article><article data-search='variability, response sequences, lag schedule, signaled reinforcement whether a tone accompanies the reinforcer on a lag-8 schedule for four-response sequences 変動性、反応系列、lag スケジュール、信号つき強化 4 反応の系列に対する lag 8 スケジュールで、強化子に音が伴うかどうか tone in phase 1 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) フェーズ 1 で音あり tone in phase 2 phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase phase1: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) phase phase2: sessions = 40 lag(8, length=4) @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s) @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;) @signal(&quot;tone&quot;, level=&quot;105 db&quot;, duration=0.5s) フェーズ 2 で音あり' data-status='dsl'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 1. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s) → Lag(8, length=4)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
 @body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
 @chamber(&quot;campden-instruments&quot;)
 @operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
@@ -1411,7 +1280,7 @@ phase Phase2:
   sessions = 40
   Lag(8, length=4)
   @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s)
-  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)</pre><small>フェーズ 1 で音あり</small></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge ok'>動く</span></div><details class='more'><summary>2 条件</summary><div class='both'><div><section><h3>全条件に共通</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+  @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)</pre><small>フェーズ 1 で音あり</small></div><div class='state'><span class='badge dsl'>全部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge ok'>動く</span></div><details class='more'><summary>2 条件</summary><div class='both'><div><section><h3>全条件に共通</h3><div class='code'><pre>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
 @body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
 @chamber(&quot;campden-instruments&quot;)
 @operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
@@ -1542,7 +1411,7 @@ phase Phase2:
   Lag(8, length=4)
   @session(trials=100) @iti(distribution=&quot;fixed&quot;, mean=3-s)
   @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
-  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)</pre></div><details class='phases'><summary>フェーズごとにコピー（5）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge known-issue'>既知の誤り</span> Lag(8, length=4) に対して、生成した文章が Lag 4 と書く / どのオペランダムや刺激がどのスケジュールに対応するかが、生成した文章に出ない / フェーズごとのセッションの終わりが、生成した文章に出ない / 生成した文章に出ない注釈： @body_weight, @feeder, @sex, @age, @housing, @retracted, @signal</dd></dl></section><p>式に入っていないもの：Lag が比べる系列を、セッションごとに始め直すこと。Lag にそのための引数がない</p><p>論文に書かれていないもの：並立スケジュールの切り替え遅延の有無。多元スケジュールの成分の交代のしかた。マガジン訓練のセッションの長さ</p><p>方法の節と照らした。</p></div><section class='all'><h3>実験の全部</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>-- Reed, P. (2023). doi:10.1002/jeab.825. Experiment 1
+  @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)</pre></div><details class='phases'><summary>フェーズごとにコピー（5）</summary><ul><li><span>Magazine</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>RT 60-s</pre></div></li><li><span>LeverTraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(CRF, CRF)</pre></div></li><li><span>Pretraining</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Conc(RI 30-s, RI 30-s)</pre></div></li><li><span>Phase1</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li><li><span>Phase2</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Lag(8, length=4)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge ok'>動く</span></dd><dt>手続きの文章</dt><dd><span class='badge known-issue'>既知の誤り</span> Lag(8, length=4) に対して、生成した文章が Lag 4 と書く / どのオペランダムや刺激がどのスケジュールに対応するかが、生成した文章に出ない / フェーズごとのセッションの終わりが、生成した文章に出ない / 生成した文章に出ない注釈： @body_weight, @feeder, @sex, @age, @housing, @retracted, @signal</dd></dl></section><p>論文に書かれていないもの：並立スケジュールの切り替え遅延の有無。多元スケジュールの成分の交代のしかた。マガジン訓練のセッションの長さ</p><p>方法の節と照らした。</p></div><section class='all'><h3>実験の全部</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>-- Reed, P. (2023). doi:10.1002/jeab.825. Experiment 1
 
 @species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(8) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
 @body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
@@ -1613,12 +1482,144 @@ experiment Tone_in_Phase_2:
     @retracted(&quot;both levers&quot;, during=&quot;the intertrial interval&quot;)
     @signal(&quot;tone&quot;, level=&quot;105 dB&quot;, duration=0.5s)
 
--- Not in the expression: That the sequences Lag compares with start over
--- in each session. Lag has no parameter for it
-
 -- Not in the paper: A changeover delay in the concurrent schedule; how the
 -- components of the multiple schedule alternated; the length of the
--- magazine sessions</pre></div></section></div></details></article><article data-search='variability, response sequences, threshold schedule, signaled reinforcement the same tone on a threshold variability schedule 変動性、反応系列、閾値スケジュール、信号つき強化 閾値による変動性スケジュールでの、同じ音 training before the threshold schedule phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) 閾値スケジュールの前の訓練' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 2. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(16) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
+-- magazine sessions</pre></div></section></div></details></article><article data-search='resistance to change, behavioral momentum, delayed reinforcement, unsignaled delay, multiple schedule, tandem schedule, extinction, prefeeding the unsignaled delay of reinforcement in each component, and what disrupts responding 変化抵抗、行動モメンタム、遅延強化、信号なし遅延、多元スケジュール、タンデムスケジュール、消去、セッション前の給餌 各成分での信号のない強化の遅延と、反応を妨げる操作 baselines and the tests with prefeeding and extinction phase baseline: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase prefeeding: sessions = 5 mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) @prefeeding(amount=&quot;30 g&quot;, before=30min) phase baseline2: sessions &gt;= 6 stable(visual) mult(vi 60-s, tand(vi 59.5-s, ft 0.5-s), tand(vi 57-s, ft 3-s), bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) phase extinction: sessions = 5 mult(ext, ext, ext, bo=20s) @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3) ベースラインと、給餌・消去のテスト' data-status='partial'><div class='ref'><h2>Resistance to change of responding maintained by unsignaled delays to reinforcement: A response-bout analysis</h2><p>Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A. (2006). <i>Journal of the Experimental Analysis of Behavior</i>. <span class='doi'>doi:10.1901/jeab.2006.47-05</span></p></div><div class='dsl'><code title='Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)'>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s) → Mult(EXT, EXT, EXT, BO=20s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@components(duration=60-s, order=&quot;random&quot;, max_in_a_row=2,
+            per_session=12, at_end=&quot;finish&quot;, unobtained=&quot;keep&quot;)
+@session_days(7)
+
+phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><div class='state'><span class='badge partial'>一部</span></div><div class='sim'><span class='label'>シミュレーション </span><span class='badge no'>未対応</span></div><details class='more'><summary>詳細</summary><div class='both'><div><section><h3>全条件に共通</h3><div class='code'><pre>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@components(duration=60-s, order=&quot;random&quot;, max_in_a_row=2,
+            per_session=12, at_end=&quot;finish&quot;, unobtained=&quot;keep&quot;)
+@session_days(7)</pre></div></section><section><h3>ベースラインと、給餌・消去のテスト</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@components(duration=60-s, order=&quot;random&quot;, max_in_a_row=2,
+            per_session=12, at_end=&quot;finish&quot;, unobtained=&quot;keep&quot;)
+@session_days(7)
+
+phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre><pre>phase Baseline:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Prefeeding:
+  sessions = 5
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+  @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+phase Baseline2:
+  sessions &gt;= 6
+  stable(visual)
+  Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+phase Extinction:
+  sessions = 5
+  Mult(EXT, EXT, EXT, BO=20s)
+  @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)</pre></div><details class='phases'><summary>フェーズごとにコピー（4）</summary><ul><li><span>Baseline</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Prefeeding</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Baseline2</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)</pre></div></li><li><span>Extinction</span><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>Mult(EXT, EXT, EXT, BO=20s)</pre></div></li></ul></details><dl><dt>シミュレーション</dt><dd><span class='badge no'>未対応</span> Baseline: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Prefeeding: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Baseline2: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける; Extinction: Mult の BO：実行系に成分間のブラックアウトがなく、そのまま動かすとブラックアウトが抜ける</dd><dt>手続きの文章</dt><dd><span class='badge known-issue'>既知の誤り</span> どのオペランダムや刺激がどのスケジュールに対応するかが、生成した文章に出ない / 生成した文章に出ない注釈： @body_weight, @feeder, @housing, @prefeeding, @session_days, @components</dd></dl></section><p>式に入っていないもの：成分の間に餌を出すテスト 2 つ（各 5 セッション）。給餌のテストの後に VT 15 秒、消去のテストの後に VT 5 秒で、それぞれの前にベースラインがある。成分の間の時間にスケジュールを置く書き方が言語にない</p><p>方法の節と照らした。</p></div><section class='all'><h3>実験の全部</h3><div class='code'><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre>-- Podlesnik, C. A., Jimenez-Gomez, C., Ward, R. D., &amp; Shahan, T. A.
+-- (2006). doi:10.1901/jeab.2006.47-05. Experiment
+
+@species(&quot;pigeon&quot;) @strain(&quot;homing&quot;) @n(4) @history(&quot;a similar multiple schedule&quot;)
+@body_weight(&quot;80%&quot;, basis=&quot;free-feeding&quot;, tolerance=&quot;15 g&quot;) @housing(&quot;individual&quot;, light_dark=&quot;12:12&quot;)
+@chamber(&quot;custom&quot;, size=&quot;29 x 26 x 29 cm&quot;) @interface(&quot;Med Associates&quot;)
+@operandum(&quot;key&quot;, force=&quot;0.1N&quot;, position=&quot;center of the front wall, 16 cm above the floor&quot;, diameter=&quot;2.5 cm&quot;)
+@feeder(&quot;hopper&quot;, position=&quot;below the key, 5 cm above the floor&quot;, light=&quot;white&quot;)
+@reinforcer(&quot;pigeon chow&quot;, type=&quot;unconditioned&quot;, duration=2, clock_resume=&quot;post_consumption&quot;)
+@algorithm(&quot;fleshler-hoffman&quot;, n=13)
+@components(duration=60-s, order=&quot;random&quot;, max_in_a_row=2,
+            per_session=12, at_end=&quot;finish&quot;, unobtained=&quot;keep&quot;)
+@session_days(7)
+
+experiment Baselines_and_the_tests_with_prefeeding_and_extinction:
+  phase Baseline:
+    sessions &gt;= 6
+    stable(visual)
+    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+  phase Prefeeding:
+    sessions = 5
+    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+    @prefeeding(amount=&quot;30 g&quot;, before=30min)
+
+  phase Baseline2:
+    sessions &gt;= 6
+    stable(visual)
+    Mult(VI 60-s, Tand(VI 59.5-s, FT 0.5-s), Tand(VI 57-s, FT 3-s), BO=20s)
+    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+  phase Extinction:
+    sessions = 5
+    Mult(EXT, EXT, EXT, BO=20s)
+    @sd(&quot;white key&quot;, component=1) @sd(&quot;green key&quot;, component=2) @sd(&quot;red key&quot;, component=3)
+
+-- Not in the expression: Two tests of 5 sessions with food between
+-- components, on VT 15-s after the prefeeding test and VT 5-s after the
+-- extinction test, each after its own baseline. The language has no
+-- schedule for the time between components</pre></div></section></div></details></article><article data-search='variability, response sequences, threshold schedule, signaled reinforcement the same tone on a threshold variability schedule 変動性、反応系列、閾値スケジュール、信号つき強化 閾値による変動性スケジュールでの、同じ音 training before the threshold schedule phase magazine: sessions = 2 rt 60-s @retracted(&quot;both levers&quot;) phase levertraining: sessions = 2 mult(crf, crf) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) phase pretraining: sessions = 6 conc(ri 30-s, ri 30-s) @operandum(&quot;left_lever&quot;, component=1) @operandum(&quot;right_lever&quot;, component=2) @session_end(rule=&quot;time_only&quot;, time=20min) 閾値スケジュールの前の訓練' data-status='partial'><div class='ref'><h2>Effect of signaled reinforcement on response variability</h2><p>Reed, P. (2023). <i>Journal of the Experimental Analysis of Behavior</i>, 実験 2. <span class='doi'>doi:10.1002/jeab.825</span></p></div><div class='dsl'><code title='RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)'>RT 60-s → Mult(CRF, CRF) → Conc(RI 30-s, RI 30-s)</code><button type='button' class='copy' aria-label='式をコピー' title='コピー'><svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.5' d='M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3'/></svg></button><pre hidden>@species(&quot;rat&quot;) @strain(&quot;Lister&quot;) @n(16) @sex(&quot;male&quot;) @age(&quot;3 months&quot;) @history(&quot;naive&quot;)
 @body_weight(&quot;85%&quot;, basis=&quot;free-feeding&quot;) @housing(&quot;groups of four&quot;)
 @chamber(&quot;campden-instruments&quot;)
 @operandum(&quot;left_lever&quot;) @operandum(&quot;right_lever&quot;)
